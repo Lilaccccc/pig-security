@@ -91,6 +91,7 @@ object Account extends ColoredLogger {
       .set(u => u.refreshToken := refreshToken)
       .set(u => u.updatedAt := LocalDateTime.now)
       .where(_.id == accountId)
+    db.execute(sql)
     RedisOps.set[String](refreshTokenCacheKey(accountId), refreshToken, AuthConfig.refreshExpiresIn)
   }
 
